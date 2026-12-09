@@ -1,316 +1,267 @@
+<div align="center">
+
+<img src="public/logo.svg" alt="SOILSTICE" width="88" />
+
 # SOILSTICE
 
-**Precision Environmental Intelligence, Agronomic Resilience & Crop Rotation Engine**
+### Precision environmental intelligence & crop rotation planning
 
-[![Next.js](https://img.shields.io/badge/Next.js-16.4.6-black?style=flat&logo=next.js)](https://nextjs.org/)
-[![Turbopack](https://img.shields.io/badge/Turbopack-Ready-blueviolet?style=flat)](https://nextjs.org/docs/app/api-reference/turbopack)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688?style=flat&logo=fastapi)](https://fastapi.tiangolo.com/)
-[![Python](https://img.shields.io/badge/Python-3.11%20%7C%203.13-3776AB?style=flat&logo=python)](https://www.python.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=flat&logo=typescript)](https://www.typescriptlang.org/)
-[![Tests](https://img.shields.io/badge/Tests-364%20Pytest%20%7C%2027%20Vitest-success?style=flat)](https://github.com/sc-likes-to-code/soilstice)
-[![License](https://img.shields.io/badge/License-Proprietary-blue.svg)](LICENSE)
+*Auditable, evidence-backed agronomic decision support. No fabricated scores, no black boxes.*
+
+[![Live](https://img.shields.io/badge/Live-soilstice.vercel.app-2ea44f?style=for-the-badge)](https://soilstice.vercel.app)
+
+[![Next.js](https://img.shields.io/badge/Next.js-16.4.6-000000?style=flat-square&logo=next.js)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![Python](https://img.shields.io/badge/Python-3.11%20|%203.13-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![Tests](https://img.shields.io/badge/tests-364%20pytest%20·%2027%20vitest-success?style=flat-square)](#testing)
+[![License](https://img.shields.io/badge/license-proprietary-lightgrey?style=flat-square)](#license)
+
+[Overview](#overview) · [Capabilities](#capabilities) · [Architecture](#architecture) · [Quick start](#quick-start) · [Data sources](#data-sources) · [Principles](#scientific-principles) · [Docs](#documentation)
+
+</div>
 
 ---
 
 ## Overview
 
-**SOILSTICE** is an enterprise-grade agronomic intelligence and crop suitability platform designed for regenerative agriculture, soil health assessment, and long-term crop rotation planning. 
+**SOILSTICE** is an agronomic intelligence platform for regenerative agriculture, soil health assessment and long-term crop rotation planning. It fuses multi-depth soil moisture, federal soil surveys, satellite crop history, elevation modeling and daily agrometeorology into one transparent view of a field.
 
-By unifying high-resolution multi-depth soil moisture data, federal soil surveys, satellite crop history, elevation modeling, and daily agrometeorology, SOILSTICE delivers auditable, transparent, evidence-backed decision support for farm operators, agronomists, and agricultural researchers.
+Every output is traceable to its source. When data is missing or spatially uncalibrated, SOILSTICE **withholds the score and states exactly why**, rather than interpolating silently. Suitability follows Liebig's Law of the Minimum and peer-reviewed agronomic benchmarks.
 
-The platform is built on strict scientific honesty: **no fabricated scores, no unstated interpolation, and no black-box outputs**. If data is absent or spatially uncalibrated, SOILSTICE withholds the composite score and cites the precise missing reason, adhering to Liebig’s Law of the Minimum and peer-reviewed agronomic benchmarks.
-
----
-
-## Key Modules & Core Capabilities
-
-```
-                                 ┌────────────────────────────────────────┐
-                                 │            SOILSTICE ENGINE            │
-                                 └──────────────────┬─────────────────────┘
-                                                    │
-        ┌─────────────────────────┬─────────────────┴───────────────┬─────────────────────────┐
-        ▼                         ▼                                 ▼                         ▼
-┌───────────────┐       ┌───────────────────┐             ┌───────────────────┐     ┌───────────────────┐
-│ Environmental │       │    Resilience     │             │ Crop Suitability  │     │   Rotation Lab    │
-│ Intelligence  │       │     Composite     │             │   (Liebig's Law)  │     │  (Multi-Year Sim) │
-├───────────────┤       ├───────────────────┤             ├───────────────────┤     ├───────────────────┤
-│ • Meteomatics │       │ • Soil Water      │             │ • 14 Canonical    │     │ • Multi-tier Rank │
-│   4-depth SM  │       │   Buffer (25%)    │             │   Crops           │     │ • 2-8 Year Plans  │
-│ • NASA POWER  │       │ • Terrain Erosion │             │ • Hard Constraint │     │ • Shannon Index   │
-│   ET0 / Precip│       │   Risk (25%)      │             │   Filtering       │     │ • Legume Balance  │
-│ • SSURGO Soil │       │ • Climate         │             │ • Explanatory     │     │ • Nitrogen Budget │
-│ • SRTM Slope  │       │   Exposure (25%)  │             │   Limitations     │     │ • Disease Breaks  │
-│ • CDL History │       │ • Rotation        │             │ • Confidence      │     │ • Monoculture     │
-│               │       │   Diversity (25%) │             │   Ratings         │     │   Penalties       │
-└───────────────┘       └───────────────────┘             └───────────────────┘     └───────────────────┘
-```
-
-### 1. Meteomatics-First Environmental Intelligence
-- **Multi-Depth Soil Moisture Profile:** Live and historical time series at four distinct depths:
-  - Surface: `-5 cm` (seed germination & early emergence)
-  - Active Root Zone: `-15 cm` (early vegetative growth)
-  - Subsoil Moisture: `-50 cm` (mid-season root expansion)
-  - Deep Water Storage: `-150 cm` (taproot buffer during drought stress)
-- **Daily Agrometeorology (NASA POWER):** Precipitation totals, vapor pressure deficit, relative humidity, growing degree days (GDD), and Penman-Monteith reference evapotranspiration ($ET_0$) with seasonal water balance ($P - ET_0$).
-- **Taxonomic Soil Characterization (USDA NRCS SSURGO SDA):** Available water capacity (AWC), soil texture classification, organic matter percentage, drainage class, pH profiles, and hydric status.
-- **Topographic & Terrain Risk (NASA SRTM GL1 30m):** Digital elevation model, mean slope, 90th percentile slope ($P_{90}$), and RUSLE K-factor erodibility.
-- **Cropland History (USDA NASS CDL):** 5-year automated satellite crop sequence classification.
-
-### 2. 4-Component Agronomic Resilience Engine
-Quantifies a field’s structural buffering capacity against climate and abiotic stress:
-- **Equal-Weight Base Formulation:** Each of the 4 components carries an equal base weight of $25\%$ ($w_i = 0.25$):
-  1. *Soil Water Buffer:* AWC, root-zone depth, drainage rating, and clay content.
-  2. *Terrain Erosion Risk:* Topographic slope steepness, $P_{90}$, and soil erodibility.
-  3. *Climate Exposure:* 10-year drought return intervals, extreme heat days ($T_{\max} \ge 35^\circ\text{C}$), and precipitation volatility.
-  4. *Rotation Diversity:* 5-year historical crop rotational complexity and cover crop integration.
-- **Strict Evidence Quorum:** A composite resilience score requires at least **3 of 4 components ($\ge 75\%$)** with valid data. If fewer than 3 components are present, the composite is honestly withheld (`insufficient_data`).
-- **Dynamic Re-normalization:** When 3 components are valid, weights proportionally normalize ($1/k$ where $k = 3$) without penalizing the grower for missing optional data.
-- **Calibrated Agronomic Bands:** High Resilience ($\ge 75$), Moderate Resilience ($55–74$), Low Resilience ($35–54$), and Vulnerable ($< 35$).
-
-### 3. Phase 6 Crop Suitability Engine
-- Evaluates **14 canonical agricultural crops** (Corn, Soybeans, Winter Wheat, Spring Wheat, Grain Sorghum, Sunflowers, Canola, Alfalfa, Barley, Oats, Cereal Rye, Cotton, Peanuts, and Dry Edible Beans).
-- **Liebig’s Law of the Minimum:** The overall suitability score is bounded by the most limiting environmental or edaphic factor (e.g. soil pH, root depth, drainage, seasonal moisture deficit, or heat units).
-- **Authoritative Agronomic Descriptions:** Every crop provides scientific nomenclature, water and thermal requirements, rotational niche, and vulnerability profiles.
-- **Hard Constraints & Disqualifications:** Crops failing critical non-negotiable thresholds (e.g. extreme soil acidity or moisture deficit) are partitioned into an explicit *Outside Agronomic Window (Disqualified)* section.
-
-### 4. Phase 7 Rotation Lab & Multi-Year Scenario Planner
-- **Deterministic Multi-Tier Crop Ranking:**
-  $$\text{Suitability Score (DESC)} \to \text{Confidence (DESC)} \to \text{Limiting Count (ASC)} \to \text{Non-repeat preference} \to \text{Crop Name (ASC)}$$
-- **Prominent Visual Rank Badges:** Instant identification of top agronomic fits (Gold `Rank #1 Top Match`, Silver `Rank #2`, Bronze `Rank #3`, and Slate `Rank #4+`).
-- **Multi-Year Scenario Simulator (2–8 Years):** Model custom multi-year sequences and instantly evaluate:
-  - Shannon Crop Diversity Index ($H'$)
-  - Legume Frequency & Biological Nitrogen Fixation ($N_2$ balance)
-  - Continuous Monoculture Penalties & Disease Cycle Breaks
-  - Ground Cover & Erosion Risk Trajectories
-
-### 5. Interactive Field Explorer & Enterprise Mapping
-- Draw, edit, and validate field polygons with automatic topology checks (self-intersection detection, minimum/maximum acreage limits, AOI bounding enforcement).
-- Seamless satellite and vector basemaps with boundary inspection.
-- Generate and export comprehensive field agronomic reports.
+| | |
+| :--- | :--- |
+| **For** | Farm operators, agronomists, agricultural researchers |
+| **Does** | Field assessment · resilience scoring · crop suitability · multi-year rotation simulation |
+| **Guarantees** | No fabricated values · typed missing-data reasons · explicit spatial support per metric |
 
 ---
 
-## Architectural Stack
+## Capabilities
 
-| Layer | Technologies | Key Responsibilities |
+```mermaid
+flowchart LR
+    A[Meteomatics<br/>NASA POWER<br/>SSURGO · SRTM · CDL] --> B[Environmental<br/>Intelligence]
+    B --> C[Resilience<br/>Composite]
+    B --> D[Crop Suitability<br/>Engine]
+    D --> E[Rotation Lab]
+    C --> F[Field Report]
+    D --> F
+    E --> F
+```
+
+### Environmental intelligence
+- **Four-depth soil moisture** from Meteomatics: `-5 cm` germination, `-15 cm` root zone, `-50 cm` subsoil, `-150 cm` deep storage.
+- **Agrometeorology** from NASA POWER: precipitation, VPD, humidity, growing degree days, Penman-Monteith ET₀ and the seasonal water balance (P − ET₀).
+- **Soil characterization** from USDA NRCS SSURGO: AWC, texture, organic matter, drainage class, pH, hydric status.
+- **Terrain risk** from NASA SRTM 30 m: elevation, mean and P90 slope, RUSLE K-factor.
+- **Cropland history** from USDA NASS CDL: five-year automated crop sequence classification.
+
+### Agronomic resilience engine
+Four equally weighted components (25% each) quantify a field's buffering capacity:
+
+| Component | Drivers |
+| :--- | :--- |
+| **Soil water buffer** | AWC, root-zone depth, drainage, clay content |
+| **Terrain erosion risk** | Slope, P90 slope, soil erodibility |
+| **Climate exposure** | 10-year drought return, extreme heat days (Tmax ≥ 35 °C), precipitation volatility |
+| **Rotation diversity** | Five-year crop complexity, cover crop integration |
+
+- **Evidence quorum:** a composite needs at least 3 of 4 components. With fewer, it is withheld as `insufficient_data`.
+- **Re-normalization:** with 3 valid components, weights rescale to 1/3 each, so missing optional data never penalizes the grower.
+- **Bands:** High ≥ 75 · Moderate 55–74 · Low 35–54 · Vulnerable < 35.
+
+### Crop suitability engine
+- Evaluates **14 canonical crops**: corn, soybeans, winter and spring wheat, grain sorghum, sunflowers, canola, alfalfa, barley, oats, cereal rye, cotton, peanuts and dry edible beans.
+- **Liebig's Law:** the overall score is capped by the single most limiting factor (pH, root depth, drainage, moisture deficit or heat units). Favorable factors cannot average away a fatal one.
+- **Hard constraints:** crops that fail a non-negotiable threshold are listed separately as *Outside Agronomic Window*, with the reason.
+- Every crop carries scientific nomenclature, water and thermal needs, rotational niche and vulnerabilities.
+
+### Rotation Lab
+- **Deterministic ranking:** suitability ↓ → confidence ↓ → limiting factors ↑ → non-repeat preference → name ↑.
+- **Scenario simulator (2–8 years)** reporting Shannon diversity (H′), legume frequency and nitrogen balance, monoculture penalties, disease breaks, and ground cover / erosion trajectory.
+
+### Field explorer
+- Draw and validate polygons with topology checks (self-intersection, acreage limits, AOI bounds).
+- Satellite and vector basemaps via MapLibre GL, plus exportable agronomic reports.
+
+---
+
+## Architecture
+
+| Layer | Stack | Responsibility |
 | :--- | :--- | :--- |
-| **Frontend** | **Next.js 16.4.6** (Turbopack, App Router, PPR), **React 19**, **TypeScript 5**, **Tailwind CSS 4** | Ultra-responsive UI, client-side caching via TanStack Query, SVG/Recharts data visualizations, MapLibre GL geospatial rendering. |
-| **Backend** | **FastAPI 0.115+**, **Python 3.11 / 3.13**, **Pydantic v2**, **Pydantic Settings** | High-performance async REST API, spatial transformations (`shapely`, `pyproj`), data acquisition orchestrator, caching layer. |
-| **Storage & Cache**| **SQLite (WAL mode)**, in-memory cache, file-based raw response caching | Sub-millisecond local response caching, field geometries, and job state management. |
-| **Data Contracts** | **OpenAPI 3.1**, `openapi-typescript` | Strict type synchronization between backend Pydantic models and frontend TypeScript interfaces (`contract:check`). |
-| **Upstream Providers**| **Meteomatics API**, **NASA POWER API**, **USDA NRCS SSURGO SDA**, **USDA NASS CDL**, **NASA SRTM GL1** | Authoritative multi-source agrometeorological and geospatial ingestion. |
+| **Frontend** | Next.js 16 (App Router, Turbopack), React 19, TypeScript 5, Tailwind CSS 4 | UI, TanStack Query caching, Recharts charts, MapLibre GL maps |
+| **Backend** | FastAPI, Python 3.11 / 3.13, Pydantic v2 | Async REST API, spatial transforms (`shapely`, `pyproj`), provider orchestration |
+| **Storage** | SQLite (WAL), in-memory and file response caches | Field geometries, job state, raw-response caching |
+| **Contracts** | OpenAPI 3.1 + `openapi-typescript` | Generated types keep backend models and frontend interfaces in lockstep |
 
----
+<details>
+<summary><b>Repository structure</b></summary>
 
-## Repository Structure
-
-```
+```text
 soilstice/
-├── backend/                         # FastAPI Python backend
+├── backend/                 FastAPI service
 │   ├── app/
-│   │   ├── analytics/               # Resilience engine & agro-climatic scoring
-│   │   ├── api/                     # REST routes, request handlers & middleware
-│   │   ├── contracts/               # Pydantic wire contracts & entity definitions
-│   │   ├── processing/              # Geometry transforms, climate & SSURGO aggregations
-│   │   ├── providers/               # Upstream clients (Meteomatics, POWER, SSURGO, SRTM, CDL)
-│   │   ├── repositories/            # SQLite storage & document persistence
-│   │   ├── services/                # Field pipelines, coverage orchestration & rotation services
-│   │   └── suitability/             # Phase 6 Crop Suitability engine & agronomic explainers
-│   ├── tests/                       # Pytest test suite (364 automated tests)
-│   ├── pyproject.toml               # Python project configuration & dependencies
-│   └── openapi.json                 # Exported OpenAPI 3.1 specification
-├── contract/                        # Contract-first synchronization tools
-│   ├── export-openapi.mjs           # FastAPI OpenAPI exporter script
-│   └── openapi.gen.ts               # Auto-generated TypeScript contract definitions
-├── src/                             # Next.js 16 frontend application
-│   ├── app/                         # App Router pages (Dashboard, Fields, Evidence, Settings)
-│   ├── components/
-│   │   ├── layout/                  # Navigation shell, app layout, banners
-│   │   ├── shared/                  # Typed contract components (CoverageTable, IndicatorCard)
-│   │   ├── ui/                      # Base design system primitives (Cards, Buttons, Modals)
-│   │   └── views/                   # Client page views (FieldOverview, Environment, RotationLab)
-│   ├── hooks/                       # TanStack Query data-fetching hooks
-│   ├── lib/                         # Agronomic helpers, unit conversions, geometry validation
-│   ├── services/                    # Data service abstraction (swappable Live API vs. Mock Data)
-│   │   ├── http/                    # Live HTTP client implementation
-│   │   └── mock/                    # Deterministic synthetic generators for offline mode
-│   └── types/                       # Core TypeScript contracts and schemas
-├── docs/                            # Architectural specifications & scientific methodology
-├── scripts/                         # Operational diagnostics & verification utilities
-└── package.json                     # Frontend scripts & NPM workspace configuration
+│   │   ├── analytics/       Resilience engine, agro-climatic scoring
+│   │   ├── api/             Routes, handlers, middleware
+│   │   ├── contracts/       Pydantic wire contracts
+│   │   ├── processing/      Geometry, climate and SSURGO aggregation
+│   │   ├── providers/       Meteomatics, POWER, SSURGO, SRTM, CDL clients
+│   │   ├── repositories/    SQLite persistence
+│   │   ├── services/        Field pipelines, coverage, rotation
+│   │   └── suitability/     Crop suitability engine and explainers
+│   ├── tests/               Pytest suite
+│   └── openapi.json         Exported OpenAPI spec
+├── contract/                OpenAPI export and generated TS types
+├── src/                     Next.js frontend
+│   ├── app/                 Routes
+│   ├── components/          layout · shared · ui · views
+│   ├── hooks/               TanStack Query hooks
+│   ├── lib/                 Agronomic helpers, geometry validation
+│   ├── services/            Swappable live API / mock data layer
+│   └── types/               Core TypeScript contracts
+├── docs/                    Specifications and methodology
+├── public/                  Static assets, manifest, SEO files
+└── scripts/                 Diagnostics and verification utilities
 ```
 
----
-
-## Getting Started
-
-### Prerequisites
-- **Node.js**: `>= 20.x` (LTS recommended)
-- **Python**: `>= 3.11` (Python 3.13 supported)
-- **Git**
+</details>
 
 ---
 
-### 1. Backend Setup (FastAPI)
+## Quick start
 
-1. Navigate to the backend directory and set up a virtual environment:
-   ```bash
-   cd backend
-   python -m venv .venv
-   ```
+**Prerequisites:** Node.js ≥ 20, Python ≥ 3.11, Git.
 
-2. Activate the virtual environment:
-   - **Windows:**
-     ```powershell
-     .venv\Scripts\Activate.ps1
-     ```
-   - **Linux / macOS:**
-     ```bash
-     source .venv/bin/activate
-     ```
+### 1. Backend
 
-3. Install dependencies in editable mode:
-   ```bash
-   pip install -e ".[dev]"
-   ```
+```bash
+cd backend
+python -m venv .venv
+```
 
-4. Configure environment variables:
-   ```bash
-   cp .env.example .env
-   ```
-   Add your credentials in `backend/.env`:
-   ```env
-   METEOMATICS_USERNAME=your_username
-   METEOMATICS_PASSWORD=your_password
-   SOILSTICE_EARTHDATA_TOKEN=your_optional_nasa_token
-   CORS_ORIGINS=["http://localhost:3000","http://127.0.0.1:3000"]
-   ```
+```powershell
+# Windows
+.venv\Scripts\Activate.ps1
+```
 
-5. Start the backend development server:
-   ```bash
-   uvicorn app.main:app --reload --port 8000
-   ```
-   The backend API will be live at `http://localhost:8000/api/v1` (Interactive Swagger Docs at `http://localhost:8000/api/v1/docs`).
+```bash
+# Linux / macOS
+source .venv/bin/activate
+```
 
----
+```bash
+pip install -e ".[dev]"
+cp .env.example .env
+```
 
-### 2. Frontend Setup (Next.js 16)
+Set your credentials in `backend/.env`:
 
-1. From the repository root, install dependencies:
-   ```bash
-   npm install
-   ```
+```env
+METEOMATICS_USERNAME=your_username
+METEOMATICS_PASSWORD=your_password
+SOILSTICE_EARTHDATA_TOKEN=your_optional_nasa_token
+CORS_ORIGINS=["http://localhost:3000","http://127.0.0.1:3000"]
+```
 
-2. Configure frontend environment variables:
-   ```bash
-   cp .env.example .env.local
-   ```
-   Configure `.env.local`:
-   ```env
-   # Toggle between "api" (Live FastAPI Backend) and "mock" (Offline Synthetic World)
-   NEXT_PUBLIC_DATA_MODE=api
-   NEXT_PUBLIC_API_BASE_URL=http://localhost:8000/api/v1
-   ```
+```bash
+uvicorn app.main:app --reload --port 8000
+```
 
-3. Start the Next.js development server with Turbopack:
-   ```bash
-   npm run dev
-   ```
-   Open `http://localhost:3000` in your browser.
+API: `http://localhost:8000/api/v1` · Swagger UI: `http://localhost:8000/api/v1/docs`
 
----
+### 2. Frontend
 
-## Operating Modes
+```bash
+npm install
+cp .env.example .env.local
+```
 
-SOILSTICE features an architectural abstraction layer allowing the frontend to operate identically across two runtime modes:
+```env
+# "api" = live FastAPI backend · "mock" = offline synthetic world
+NEXT_PUBLIC_DATA_MODE=api
+NEXT_PUBLIC_API_BASE_URL=http://localhost:8000/api/v1
+```
 
-| Mode | Configuration | Use Case |
+```bash
+npm run dev
+```
+
+Open `http://localhost:3000`.
+
+### Operating modes
+
+| Mode | Setting | Use |
 | :--- | :--- | :--- |
-| **Live API Mode** | `NEXT_PUBLIC_DATA_MODE=api` | Real-world production operation. Queries real upstream APIs (Meteomatics, NASA, USDA) via the FastAPI backend with local disk caching and database persistence. |
-| **Mock Data Mode** | `NEXT_PUBLIC_DATA_MODE=mock` | Fully offline development, testing, and UI demonstrations. Provides a deterministic, geographically anchored synthetic agricultural world (Finney and Reno Counties, KS). |
+| **Live** | `NEXT_PUBLIC_DATA_MODE=api` | Real upstream data through the backend, with disk caching and persistence |
+| **Mock** | `NEXT_PUBLIC_DATA_MODE=mock` | Offline development and demos on a deterministic synthetic world (Finney and Reno Counties, KS) |
 
-*Note: In Mock Data mode, simulate network latency and API failure states directly in the URL using query parameters (e.g. `?mock_error=UPSTREAM_TIMEOUT` or `?mock_latency=800`).*
+> In mock mode, simulate failures and latency from the URL: `?mock_error=UPSTREAM_TIMEOUT` or `?mock_latency=800`.
 
 ---
 
-## Contract-First Synchronization
+## Contract-first development
 
-SOILSTICE enforces strict type parity between the Python backend and TypeScript frontend using automated OpenAPI contract generation:
+Python and TypeScript types are generated from one OpenAPI spec.
 
 ```bash
-# Export the latest OpenAPI 3.1 spec from the running FastAPI models
-npm run contract:openapi
+npm run contract:openapi   # export spec from FastAPI models
+npm run contract:gen       # regenerate TypeScript interfaces
+npm run contract:check     # generate + typecheck parity
+```
 
-# Regenerate TypeScript interfaces from backend/openapi.json
-npm run contract:gen
+## Testing
 
-# Validate full contract typecheck and parity
-npm run contract:check
+```bash
+cd backend && pytest       # 364 backend tests
+npm test                   # 27 frontend tests (Vitest)
+npm run typecheck          # TypeScript
+npm run lint               # ESLint
+npm run build              # production build
 ```
 
 ---
 
-## Testing & Quality Assurance
+## Data sources
 
-Every pull request and deployment is verified against an extensive automated test matrix:
+Five core datasets are tracked by the coverage engine:
 
-```bash
-# 1. Run all Backend Pytest Suites (364 tests)
-cd backend && pytest
-
-# 2. Run all Frontend Vitest Suites (27 tests)
-npm test
-
-# 3. TypeScript Static Typecheck
-npm run typecheck
-
-# 4. ESLint Code Quality Inspection
-npm run lint
-
-# 5. Production Next.js Build Verification
-npm run build
-```
-
----
-
-## Environmental Data Coverage Catalog
-
-The operational Data Coverage / Essential Datasets engine tracks the active acquisition and processing of 5 core P0 datasets:
-
-| Dataset ID | Source Provider | Resolution | Update Frequency | Purpose |
+| Dataset | Provider | Resolution | Cadence | Provides |
 | :--- | :--- | :--- | :--- | :--- |
-| `meteomatics` | Meteomatics API | High resolution point / grid | Hourly / Daily | 4-depth soil moisture (-5, -15, -50, -150 cm), historical profile, elevation |
-| `nasa_power_daily_ag` | NASA Langley Research Center | ~55 km ($0.5^\circ$) | Daily | Daily agrometeorology, solar radiation, temperature extremes, $ET_0$, precip |
-| `usda_nrcs_ssurgo_sda` | USDA NRCS Soil Data Access | 1:24,000 mapunit polygons | Dynamic / Decennial | Soil taxonomy, AWC, pH, organic matter, drainage class, hydric status |
-| `usda_nass_cdl` | USDA NASS (CropScape) | 30 m raster | Annual | 5-year historical crop rotation patterns and land cover |
-| `nasa_srtm_gl1` | NASA JPL / USGS | 30 m raster | Static | Digital elevation, terrain slope, slope percentile ($P_{90}$), erosion susceptibility |
+| `meteomatics` | Meteomatics API | Point / grid | Hourly–daily | 4-depth soil moisture, history, elevation |
+| `nasa_power_daily_ag` | NASA Langley | ~55 km (0.5°) | Daily | Temperature extremes, radiation, ET₀, precipitation |
+| `usda_nrcs_ssurgo_sda` | USDA NRCS | 1:24,000 map units | Dynamic | Taxonomy, AWC, pH, organic matter, drainage |
+| `usda_nass_cdl` | USDA NASS | 30 m raster | Annual | Five-year crop rotation history |
+| `nasa_srtm_gl1` | NASA JPL / USGS | 30 m raster | Static | Elevation, slope, P90 slope, erosion susceptibility |
 
 ---
 
-## Scientific Principles & Honesty Rules
+## Scientific principles
 
-1. **Liebig's Law of the Minimum:** Crop suitability cannot be inflated by averaging favorable parameters over a fatal limiting constraint.
-2. **No Fabricated Data:** Missing values are rendered as explicit `null` quantities accompanied by a typed `missing_reason` (`UPSTREAM_ERROR`, `INSUFFICIENT_COVERAGE`, etc.). Missing values are never falsified as zero.
-3. **Explicit Spatial Support Classes:** Every metric discloses its native observation support class:
-   - `F` (Field polygon intersection)
-   - `G` (Gridded raster cell, e.g. 30 m)
-   - `R` (Regional point query, e.g. ~55 km climate grid)
-4. **Transparent Quorum:** Multi-component indices (such as Agronomic Resilience) require an explicit quorum ($\ge 75\%$) to produce a composite rating; otherwise, they are conservatively withheld.
+1. **Liebig's Law of the Minimum.** Suitability is bounded by the most limiting factor.
+2. **No fabricated data.** Missing values are `null` with a typed `missing_reason` (`UPSTREAM_ERROR`, `INSUFFICIENT_COVERAGE`, …), never zero.
+3. **Explicit spatial support.** Each metric declares its class: `F` field polygon, `G` gridded cell (e.g. 30 m), `R` regional point (e.g. ~55 km).
+4. **Transparent quorum.** Multi-component indices need ≥ 75% evidence to produce a composite, otherwise they are withheld.
 
 ---
 
 ## Documentation
 
-- [docs/SOILSTICE_DATA_ARCHITECTURE.md](docs/SOILSTICE_DATA_ARCHITECTURE.md) — Multi-tier agronomic data and provider architecture.
-- [docs/SOILSTICE_API_CONTRACTS.md](docs/SOILSTICE_API_CONTRACTS.md) — OpenAPI & Pydantic envelope definitions and schemas.
-- [docs/SCIENTIFIC_SPECIFICATION.md](docs/SCIENTIFIC_SPECIFICATION.md) — Comprehensive agronomic logic, evaluation criteria, and constraints.
-- [docs/ENVIRONMENTAL_PIPELINE.md](docs/ENVIRONMENTAL_PIPELINE.md) — Meteomatics-first environmental pipeline integration guide.
-- [backend/README.md](backend/README.md) — Backend-specific architecture, layer layout, and local testing instructions.
+| Document | Covers |
+| :--- | :--- |
+| [Data architecture](docs/SOILSTICE_DATA_ARCHITECTURE.md) | Multi-tier data and provider design |
+| [API contracts](docs/SOILSTICE_API_CONTRACTS.md) | OpenAPI and Pydantic envelopes |
+| [Scientific specification](docs/SCIENTIFIC_SPECIFICATION.md) | Agronomic logic, criteria, constraints |
+| [Crop suitability methodology](docs/CROP_SUITABILITY_METHODOLOGY.md) | Suitability scoring approach |
+| [Analytical methodology](docs/ANALYTICAL_METHODOLOGY.md) | Resilience and analytics methods |
+| [Environmental pipeline](docs/ENVIRONMENTAL_PIPELINE.md) | Meteomatics-first pipeline guide |
+| [UI architecture](docs/SOILSTICE_UI_ARCHITECTURE.md) | Frontend structure and conventions |
+| [Backend README](backend/README.md) | Backend layers and local testing |
 
 ---
 
 ## License
 
-Copyright © 2026 SOILSTICE. All rights reserved.
-Proprietary software. Unauthorized reproduction, distribution, or reverse engineering is strictly prohibited.
+Copyright © 2026 SOILSTICE. All rights reserved. Proprietary software: reproduction, distribution or reverse engineering without permission is prohibited.
