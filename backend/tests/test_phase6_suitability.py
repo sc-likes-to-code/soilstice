@@ -641,7 +641,8 @@ def test_api_crop_suitability_future_missing_climate_insufficient_data(client: T
     field_resp = create_reno_field(client)
     field_id = field_resp.json()["data"]["field"]["field_id"]
 
-    resp = client.get(f"{API}/fields/{field_id}/suitability/CRP001?season_year=2026")
+    future_year = date.today().year + 1  # next season: no climate data yet
+    resp = client.get(f"{API}/fields/{field_id}/suitability/CRP001?season_year={future_year}")
     assert resp.status_code == 200, resp.text
     data = resp.json()["data"]
 

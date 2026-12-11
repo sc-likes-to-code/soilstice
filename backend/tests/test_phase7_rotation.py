@@ -176,6 +176,7 @@ def test_criterion_14_antecedent_history_integration(real_kb):
 
 
 # ── Criteria 15 & 16: Environmental suitability integration & quorum ─────────
+@pytest.mark.live  # reads the local backend/.data store, which is gitignored
 def test_criterion_15_and_16_environmental_suitability_baseline(prod_container):
     rot_svc = RotationService(prod_container)
     fields = prod_container.repos.fields.list()
@@ -302,6 +303,7 @@ def test_criterion_22_scenario_comparison_2_and_3_scenarios(real_kb):
 
 
 # ── Criterion 23: Complete dual-mode support ─────────────────────────────────
+@pytest.mark.live  # reads the local backend/.data store, which is gitignored
 def test_criterion_23_generate_rotations_api_endpoint(prod_container):
     rot_svc = RotationService(prod_container)
     fields = prod_container.repos.fields.list()

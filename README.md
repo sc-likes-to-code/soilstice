@@ -15,7 +15,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![Python](https://img.shields.io/badge/Python-3.11%20|%203.13-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
-[![Tests](https://img.shields.io/badge/tests-364%20pytest%20·%2027%20vitest-success?style=flat-square)](#testing)
+[![Tests](https://img.shields.io/badge/tests-362%20pytest%20·%2027%20vitest-success?style=flat-square)](#testing)
 [![License](https://img.shields.io/badge/license-proprietary-lightgrey?style=flat-square)](#license)
 
 [Overview](#overview) · [Capabilities](#capabilities) · [Architecture](#architecture) · [Quick start](#quick-start) · [Data sources](#data-sources) · [Principles](#scientific-principles) · [Docs](#documentation)
@@ -215,7 +215,7 @@ npm run contract:check     # generate + typecheck parity
 ## Testing
 
 ```bash
-cd backend && pytest       # 364 backend tests
+cd backend && pytest       # 362 backend tests (live ones skipped; run with -m live)
 npm test                   # 27 frontend tests (Vitest)
 npm run typecheck          # TypeScript
 npm run lint               # ESLint
