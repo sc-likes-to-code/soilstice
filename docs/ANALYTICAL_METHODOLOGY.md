@@ -1,6 +1,6 @@
 # SOILSTICE — Phase 4 Analytical Methodology
 
-**Project:** `E:\MY PROJECTS\Soilstice`  
+**Project:** SOILSTICE  
 **Date:** 2026-11-14  
 **Scope:** Scientific definitions, mathematical formulas, quality-control thresholds, and authoritative citations for environmental and resilience indicators.  
 **Governing Documents:**

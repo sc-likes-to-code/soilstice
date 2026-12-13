@@ -2,7 +2,7 @@
 
 **Document Version:** `1.0.0`  
 **Evaluation Target:** Teammate Backend Handoff `SCIENTIFIC_LIMITATIONS.md` & Agronomic Data Model  
-**Package Root:** `E:\MY PROJECTS\Soilstice\data\backend_handoff\`  
+**Package Root:** [`data/backend_handoff/`](../data/backend_handoff/)  
 **Target Phase:** Phase 5 — Crop Knowledge Base Integration  
 **Auditor:** Antigravity Agentic Scientific Auditor  
 **Audit Date:** 2026-11-14  

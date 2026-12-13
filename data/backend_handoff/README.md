@@ -105,15 +105,15 @@ READINESS VERDICT:   READY WITH DOCUMENTED LIMITATIONS
 
 Before writing backend code, database loaders, or API endpoints, read the following handoff documents in order:
 
-1. [`SCIENTIFIC_LIMITATIONS.md`](file:///c:/My%20D%20Drive/My_Projects/Soilstice/data/processed/crop_knowledge_base/backend_handoff/SCIENTIFIC_LIMITATIONS.md)  
+1. [`SCIENTIFIC_LIMITATIONS.md`](SCIENTIFIC_LIMITATIONS.md)  
    **MANDATORY READING:** Critical agronomic guardrails. Explains why `null` must never be coerced to `0.0`, why biological N fixation is not net soil N accumulation, why radish nitrate scavenging is internal recycling rather than newly added N, and why cover crop mixtures must not be conflated with sequential rotations.
-2. [`INTEGRATION_GUIDE.md`](file:///c:/My%20D%20Drive/My_Projects/Soilstice/data/processed/crop_knowledge_base/backend_handoff/INTEGRATION_GUIDE.md)  
+2. [`INTEGRATION_GUIDE.md`](INTEGRATION_GUIDE.md)  
    Engineering handbook detailing data structures, object typing, unit conversions, directional rotation lookup, and Python/TypeScript parsing patterns.
-3. [`API_DATA_CONTRACT.md`](file:///c:/My%20D%20Drive/My_Projects/Soilstice/data/processed/crop_knowledge_base/backend_handoff/API_DATA_CONTRACT.md)  
+3. [`API_DATA_CONTRACT.md`](API_DATA_CONTRACT.md)  
    Proposed RESTful API specifications, route parameters, response payloads, and error codes for backend service implementation.
-4. [`INTEGRATION_CHECKLIST.md`](file:///c:/My%20D%20Drive/My_Projects/Soilstice/data/processed/crop_knowledge_base/backend_handoff/INTEGRATION_CHECKLIST.md)  
+4. `INTEGRATION_CHECKLIST.md` (not included in this repository)  
    Step-by-step checklist separating completed dataset deliverables from pending backend engineering tasks.
-5. [`DATA_QUALITY_REPORT.md`](file:///c:/My%20D%20Drive/My_Projects/Soilstice/data/processed/crop_knowledge_base/backend_handoff/DATA_QUALITY_REPORT.md)  
+5. `DATA_QUALITY_REPORT.md` (not included in this repository)  
    Detailed data auditing results, missingness statistics, and cryptographic integrity verifications.
-6. [`HANDOFF_MANIFEST.json`](file:///c:/My%20D%20Drive/My_Projects/Soilstice/data/processed/crop_knowledge_base/backend_handoff/HANDOFF_MANIFEST.json)  
+6. [`HANDOFF_MANIFEST.json`](HANDOFF_MANIFEST.json)  
    Machine-readable metadata, freeze timestamps, and authoritative SHA-256 file hashes.
